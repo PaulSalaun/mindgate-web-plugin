@@ -135,6 +135,45 @@
       li button:hover {
         color: var(--danger);
       }
+      .combo {
+        position: relative;
+      }
+      #suggestions {
+        position: absolute;
+        z-index: 1;
+        top: 100%;
+        right: 0;
+        left: 0;
+        margin: 4px 0 0;
+        padding: 4px;
+        gap: 2px;
+        border-radius: 10px;
+        background: var(--background);
+        box-shadow: 0 8px 24px oklch(0 0 0 / 0.5);
+      }
+      #suggestions li {
+        padding: 6px 8px;
+        border-radius: 8px;
+        background: none;
+        cursor: pointer;
+      }
+      #suggestions li[aria-selected="true"] {
+        background: var(--primary);
+      }
+      .site-icon {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 4px;
+      }
+      .site-domain {
+        margin-left: auto;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      #suggestions li[aria-selected="true"] .site-domain {
+        color: var(--text);
+      }
       .empty {
         margin: 16px 0 0;
         color: var(--muted);
@@ -146,10 +185,23 @@
     <h1><img src="icons/icon-48.png" alt="" />MindGate Focus</h1>
 
     <form id="add-rule">
-      <label>
-        Website
-        <input type="text" id="domain" placeholder="youtube.com" required autocomplete="off" />
-      </label>
+      <div class="combo">
+        <label>
+          Website
+          <input
+            type="text"
+            id="domain"
+            placeholder="youtube.com"
+            required
+            autocomplete="off"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="suggestions"
+          />
+        </label>
+        <ul id="suggestions" role="listbox" hidden></ul>
+      </div>
       <div class="times">
         <label>From <input type="time" id="start" value="21:00" required /></label>
         <label>Until <input type="time" id="end" value="07:00" required /></label>
@@ -165,6 +217,7 @@
     <p class="empty" id="empty">No blocked website yet.</p>
 
     <script src="rules.js"></script>
+    <script src="sites.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

@@ -16,6 +16,86 @@ const daysField = document.getElementById("days");
 const errorText = document.getElementById("error");
 const list = document.getElementById("rules");
 const emptyText = document.getElementById("empty");
+const suggestionList = document.getElementById("suggestions");
+
+let suggestions = [];
+let highlighted = -1;
+
+function iconElement(domain) {
+  const src = siteIcon(domain);
+  if (!src) return null;
+  const img = document.createElement("img");
+  img.className = "site-icon";
+  img.src = src;
+  img.alt = "";
+  return img;
+}
+
+function closeSuggestions() {
+  suggestions = [];
+  highlighted = -1;
+  suggestionList.hidden = true;
+  domainInput.setAttribute("aria-expanded", "false");
+  domainInput.removeAttribute("aria-activedescendant");
+}
+
+function renderSuggestions() {
+  if (suggestions.length === 0) return closeSuggestions();
+  suggestionList.replaceChildren(
+    ...suggestions.map((site, index) => {
+      const option = document.createElement("li");
+      option.id = `suggestion-${index}`;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", String(index === highlighted));
+      const name = document.createElement("span");
+      name.textContent = site.name;
+      const domain = document.createElement("span");
+      domain.className = "site-domain";
+      domain.textContent = site.domain;
+      option.append(iconElement(site.domain), name, domain);
+      // mousedown, not click: the input's blur would close the list before click fires.
+      option.addEventListener("mousedown", (event) => {
+        event.preventDefault();
+        pickSuggestion(index);
+      });
+      return option;
+    }),
+  );
+  suggestionList.hidden = false;
+  domainInput.setAttribute("aria-expanded", "true");
+  if (highlighted >= 0) domainInput.setAttribute("aria-activedescendant", `suggestion-${highlighted}`);
+  else domainInput.removeAttribute("aria-activedescendant");
+}
+
+function pickSuggestion(index) {
+  domainInput.value = suggestions[index].domain;
+  closeSuggestions();
+  startInput.focus();
+}
+
+domainInput.addEventListener("input", () => {
+  suggestions = searchSites(domainInput.value);
+  highlighted = suggestions.length > 0 ? 0 : -1;
+  renderSuggestions();
+});
+
+domainInput.addEventListener("keydown", (event) => {
+  if (suggestions.length === 0) return;
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+    event.preventDefault();
+    const step = event.key === "ArrowDown" ? 1 : -1;
+    highlighted = (highlighted + step + suggestions.length) % suggestions.length;
+    renderSuggestions();
+  } else if (event.key === "Enter" && highlighted >= 0) {
+    event.preventDefault();
+    pickSuggestion(highlighted);
+  } else if (event.key === "Escape") {
+    event.preventDefault();
+    closeSuggestions();
+  }
+});
+
+domainInput.addEventListener("blur", closeSuggestions);
 
 for (const day of DAYS) {
   const label = document.createElement("label");
@@ -76,6 +156,8 @@ async function render() {
         render();
       });
 
+      const icon = iconElement(rule.domain);
+      if (icon) item.append(icon);
       item.append(info, remove);
       return item;
     }),
