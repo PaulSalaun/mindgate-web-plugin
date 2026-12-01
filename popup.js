@@ -124,6 +124,46 @@ function describeDays(days) {
     .join(", ");
 }
 
+const SVG_NS = "http://www.w3.org/2000/svg";
+const LOCK_PATH =
+  "M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z";
+
+function lockIcon() {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", "14");
+  svg.setAttribute("height", "14");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(SVG_NS, "path");
+  path.setAttribute("fill", "currentColor");
+  path.setAttribute("d", LOCK_PATH);
+  svg.append(path);
+  return svg;
+}
+
+function lockBadge(rule) {
+  const badge = document.createElement("span");
+  badge.className = "lock";
+  badge.append(lockIcon(), `Locked until ${rule.end}`);
+  return badge;
+}
+
+function removeButton(rule, index) {
+  const remove = document.createElement("button");
+  remove.textContent = "✕";
+  remove.setAttribute("aria-label", `Remove ${rule.domain}`);
+  remove.addEventListener("click", async () => {
+    const current = await loadRules();
+    // The window may have started while the popup was open.
+    if (!isRuleLocked(current[index], new Date())) {
+      current.splice(index, 1);
+      await browser.storage.local.set({ rules: current });
+    }
+    render();
+  });
+  return remove;
+}
+
 async function render() {
   const rules = await loadRules();
   const now = new Date();
@@ -138,27 +178,11 @@ async function render() {
       const when = document.createElement("div");
       when.className = "when";
       when.textContent = `${rule.start} – ${rule.end} · ${describeDays(rule.days)}`;
-      if (isRuleActive(rule, now)) {
-        const active = document.createElement("span");
-        active.className = "active";
-        active.textContent = " · blocked now";
-        when.append(active);
-      }
       info.append(domain, when);
-
-      const remove = document.createElement("button");
-      remove.textContent = "✕";
-      remove.setAttribute("aria-label", `Remove ${rule.domain}`);
-      remove.addEventListener("click", async () => {
-        const current = await loadRules();
-        current.splice(index, 1);
-        await browser.storage.local.set({ rules: current });
-        render();
-      });
 
       const icon = iconElement(rule.domain);
       if (icon) item.append(icon);
-      item.append(info, remove);
+      item.append(info, isRuleLocked(rule, now) ? lockBadge(rule) : removeButton(rule, index));
       return item;
     }),
   );
@@ -180,10 +204,11 @@ form.addEventListener("submit", async (event) => {
   showError("");
 
   const rules = await loadRules();
-  rules.push({ domain, start: startInput.value, end: endInput.value, days });
+  rules.push({ domain, start: startInput.value, end: endInput.value, days, createdAt: Date.now() });
   await browser.storage.local.set({ rules });
   domainInput.value = "";
   render();
 });
 
 render();
+setInterval(render, 30000);

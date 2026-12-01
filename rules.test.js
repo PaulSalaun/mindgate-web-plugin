@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert");
-const { normalizeDomain, hostMatches, isRuleActive, findActiveRule } = require("./rules.js");
+const { normalizeDomain, hostMatches, isRuleActive, isRuleLocked, findActiveRule } = require("./rules.js");
 
 const EVERY_DAY = [0, 1, 2, 3, 4, 5, 6];
 // 2026-12-02 is a Wednesday (day 3).
@@ -34,6 +34,15 @@ test("overnight window spills into the next morning", () => {
 
 test("equal start and end blocks the whole day", () => {
   assert.ok(isRuleActive({ start: "00:00", end: "00:00", days: [3] }, at("15:00")));
+});
+
+test("active rules are locked, except during the undo grace period", () => {
+  const now = at("22:00");
+  const rule = { start: "21:00", end: "07:00", days: EVERY_DAY };
+  assert.ok(isRuleLocked(rule, now));
+  assert.ok(!isRuleLocked({ ...rule, createdAt: now - 60_000 }, now));
+  assert.ok(isRuleLocked({ ...rule, createdAt: now - 6 * 60_000 }, now));
+  assert.ok(!isRuleLocked(rule, at("12:00")));
 });
 
 test("findActiveRule ignores non-web URLs and inactive rules", () => {

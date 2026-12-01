@@ -24,3 +24,4 @@ npx web-ext lint
 - A one-minute alarm sweeps open tabs, so a tab already on the site gets blocked when the window starts.
 - Days are the days a window starts; a window ending before it starts (21:00 to 07:00) runs overnight.
 - A window whose start equals its end blocks the whole day.
+- A rule can't be removed while its window is active, except in the 5 minutes after it was added.

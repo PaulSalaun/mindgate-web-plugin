@@ -32,6 +32,14 @@ function isRuleActive(rule, date) {
   return (rule.days.includes(today) && now >= start) || (rule.days.includes(yesterday) && now < end);
 }
 
+const UNDO_GRACE_MS = 5 * 60 * 1000;
+
+// Active rules can't be removed, except just after creation so a typo is never permanent.
+function isRuleLocked(rule, date) {
+  const justCreated = rule.createdAt && date - rule.createdAt < UNDO_GRACE_MS;
+  return isRuleActive(rule, date) && !justCreated;
+}
+
 function findActiveRule(rules, url, date) {
   let hostname;
   try {
@@ -45,5 +53,5 @@ function findActiveRule(rules, url, date) {
 }
 
 if (typeof module !== "undefined") {
-  module.exports = { normalizeDomain, hostMatches, isRuleActive, findActiveRule };
+  module.exports = { normalizeDomain, hostMatches, isRuleActive, isRuleLocked, findActiveRule };
 }
