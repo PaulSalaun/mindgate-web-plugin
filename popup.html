@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>MindGate Focus</title>
+    <title>MindGate</title>
     <link rel="stylesheet" href="style.css" />
     <style>
       body {
@@ -184,10 +184,23 @@
         color: var(--muted);
         text-align: center;
       }
+      footer {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 16px;
+        font-size: 12px;
+      }
+      footer a {
+        color: var(--muted);
+      }
+      footer a:hover {
+        color: var(--text);
+      }
     </style>
   </head>
   <body>
-    <h1><img src="icons/icon-48.png" alt="" />MindGate Focus</h1>
+    <h1><img src="icons/icon-48.png" alt="" />MindGate</h1>
 
     <form id="add-rule">
       <div class="combo">
@@ -221,6 +234,13 @@
     <ul id="rules"></ul>
     <p class="empty" id="empty">No blocked website yet.</p>
 
+    <footer>
+      <a id="play-store" target="_blank" rel="noopener" hidden>MindGate for Android</a>
+      <a id="app-store" target="_blank" rel="noopener" hidden>MindGate for iPhone</a>
+      <a id="coffee" target="_blank" rel="noopener" hidden>Buy me a coffee</a>
+    </footer>
+
+    <script src="links.js"></script>
     <script src="rules.js"></script>
     <script src="sites.js"></script>
     <script src="popup.js"></script>

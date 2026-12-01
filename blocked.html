@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Blocked · MindGate Focus</title>
+    <title>Blocked · MindGate</title>
     <link rel="icon" href="icons/icon-48.png" />
     <link rel="stylesheet" href="style.css" />
     <style>
@@ -83,6 +83,63 @@
         letter-spacing: 0.08em;
         text-transform: uppercase;
       }
+      .brand a {
+        margin-left: 12px;
+        color: var(--muted);
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .brand a:hover {
+        color: var(--text);
+      }
+      .promo {
+        margin-top: 48px;
+      }
+      .promo p {
+        margin: 0 0 12px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .stores {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      .store {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 16px 8px 12px;
+        border: 1px solid oklch(0.5 0.08 285 / 0.5);
+        border-radius: 12px;
+        background: oklch(0.22 0.04 280 / 0.8);
+        color: var(--text);
+        text-align: left;
+        text-decoration: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+      }
+      .store:hover,
+      .store:focus-visible {
+        border-color: var(--primary-glow);
+        box-shadow: 0 0 20px oklch(0.6 0.22 285 / 0.35);
+        outline: none;
+      }
+      .store svg {
+        width: 22px;
+        height: 22px;
+      }
+      .store span {
+        display: grid;
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+      .store small {
+        color: var(--muted);
+        font-size: 10px;
+        font-weight: 400;
+      }
       @media (prefers-reduced-motion: reduce) {
         .orb {
           animation: none;
@@ -97,8 +154,30 @@
       <h1 id="title">This website is on pause</h1>
       <p id="until"></p>
       <p id="countdown"></p>
+
+      <section class="promo" aria-labelledby="promo-title">
+        <p id="promo-title">Block apps on your phone too</p>
+        <div class="stores">
+          <a class="store" id="play-store" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M3.6 1.8 13.4 12l-9.8 10.2a1.5 1.5 0 0 1-.6-1.2V3c0-.5.2-.9.6-1.2Zm11 11.4 2.5 2.5-11.6 6.6 9.1-9.1Zm3.9-3.9L21.4 11a1.2 1.2 0 0 1 0 2l-2.9 1.7-2.8-2.7 2.8-2.7ZM5.5 1.7l11.6 6.6-2.5 2.5-9.1-9.1Z" />
+            </svg>
+            <span><small>Get it on</small>Google Play</span>
+          </a>
+          <a class="store" id="app-store" target="_blank" rel="noopener" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4Z" />
+            </svg>
+            <span><small>Download on the</small>App Store</span>
+          </a>
+        </div>
+      </section>
     </main>
-    <div class="brand">MindGate Focus</div>
+    <footer class="brand">
+      MindGate
+      <a id="coffee" target="_blank" rel="noopener" hidden>Buy me a coffee</a>
+    </footer>
+    <script src="links.js"></script>
     <script src="blocked.js"></script>
   </body>
 </html>

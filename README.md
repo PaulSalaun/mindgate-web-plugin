@@ -1,4 +1,4 @@
-# MindGate Focus
+# MindGate
 
 Firefox extension that blocks a website, its subdomains and all its pages on a schedule
 (for example `youtube.com` from 21:00 to 07:00). Companion to the MindGate Android app.

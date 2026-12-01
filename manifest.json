@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "MindGate Focus",
+  "name": "MindGate",
   "version": "0.1.0",
   "description": "Block websites and all their pages on a schedule.",
   "icons": {
@@ -12,7 +12,7 @@
     "scripts": ["rules.js", "background.js"]
   },
   "action": {
-    "default_title": "MindGate Focus",
+    "default_title": "MindGate",
     "default_popup": "popup.html",
     "default_icon": {
       "48": "icons/icon-48.png",
