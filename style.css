@@ -1,0 +1,30 @@
+:root {
+  --background: oklch(0.18 0.03 280);
+  --surface: oklch(0.24 0.04 280);
+  --primary: oklch(0.52 0.24 280);
+  --primary-glow: oklch(0.65 0.22 285);
+  --text: oklch(0.97 0.01 270);
+  --muted: oklch(0.72 0.03 270);
+  --danger: oklch(0.65 0.2 25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 14px/1.4 system-ui, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}

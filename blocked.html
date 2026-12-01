@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Blocked · MindGate Focus</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        display: grid;
+        place-items: center;
+        min-height: 100vh;
+        padding: 16px;
+        background: radial-gradient(ellipse at 50% 30%, oklch(0.3 0.12 285 / 0.6), transparent 60%), var(--background);
+        text-align: center;
+      }
+      img {
+        width: 96px;
+        height: 96px;
+        filter: drop-shadow(0 0 24px var(--primary-glow));
+      }
+      h1 {
+        margin: 24px 0 8px;
+        font-size: clamp(22px, 5vw, 32px);
+      }
+      p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      strong {
+        color: var(--primary-glow);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img src="icons/icon-96.png" alt="" />
+      <h1 id="title">This website is on pause</h1>
+      <p id="until"></p>
+    </main>
+    <script src="blocked.js"></script>
+  </body>
+</html>

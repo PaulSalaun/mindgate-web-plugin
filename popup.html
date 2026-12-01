@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>MindGate Focus</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      body {
+        width: 320px;
+        padding: 16px;
+      }
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        font-size: 16px;
+      }
+      h1 img {
+        width: 24px;
+        height: 24px;
+      }
+      form {
+        display: grid;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 12px;
+        background: var(--surface);
+      }
+      label {
+        display: grid;
+        gap: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      input[type="text"],
+      input[type="time"] {
+        padding: 6px 8px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: var(--background);
+      }
+      input:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--primary-glow);
+        outline-offset: 1px;
+      }
+      .times {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      fieldset {
+        display: flex;
+        justify-content: space-between;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      legend {
+        margin-bottom: 4px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .day input {
+        position: absolute;
+        opacity: 0;
+      }
+      .day span {
+        display: grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--background);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .day input:checked + span {
+        background: var(--primary);
+        color: var(--text);
+      }
+      .day input:focus-visible + span {
+        outline: 2px solid var(--primary-glow);
+      }
+      .primary {
+        padding: 8px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--primary);
+        font-weight: 600;
+      }
+      #error {
+        margin: 0;
+        color: var(--danger);
+        font-size: 12px;
+      }
+      ul {
+        display: grid;
+        gap: 6px;
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 10px;
+        border-radius: 10px;
+        background: var(--surface);
+      }
+      li .info {
+        flex: 1;
+        min-width: 0;
+      }
+      li .domain {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-weight: 600;
+      }
+      li .when {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      li .active {
+        color: var(--primary-glow);
+      }
+      li button {
+        border: 0;
+        background: none;
+        color: var(--muted);
+        font-size: 16px;
+      }
+      li button:hover {
+        color: var(--danger);
+      }
+      .empty {
+        margin: 16px 0 0;
+        color: var(--muted);
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1><img src="icons/icon-48.png" alt="" />MindGate Focus</h1>
+
+    <form id="add-rule">
+      <label>
+        Website
+        <input type="text" id="domain" placeholder="youtube.com" required autocomplete="off" />
+      </label>
+      <div class="times">
+        <label>From <input type="time" id="start" value="21:00" required /></label>
+        <label>Until <input type="time" id="end" value="07:00" required /></label>
+      </div>
+      <fieldset id="days">
+        <legend>Days</legend>
+      </fieldset>
+      <p id="error" role="alert" hidden></p>
+      <button type="submit" class="primary">Block</button>
+    </form>
+
+    <ul id="rules"></ul>
+    <p class="empty" id="empty">No blocked website yet.</p>
+
+    <script src="rules.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
