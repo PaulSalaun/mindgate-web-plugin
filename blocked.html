@@ -125,6 +125,37 @@
         box-shadow: 0 0 20px oklch(0.6 0.22 285 / 0.35);
         outline: none;
       }
+      .store {
+        position: relative;
+      }
+      .store .badge {
+        display: none;
+      }
+      .store.soon {
+        cursor: default;
+      }
+      .store.soon > svg,
+      .store.soon > span:not(.badge) {
+        opacity: 0.5;
+      }
+      .store.soon:hover {
+        border-color: oklch(0.5 0.08 285 / 0.5);
+        box-shadow: none;
+      }
+      .store.soon .badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        display: block;
+        padding: 2px 7px;
+        border-radius: 999px;
+        background: var(--primary);
+        color: var(--text);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
       .store svg {
         width: 22px;
         height: 22px;
@@ -164,7 +195,8 @@
             </svg>
             <span><small>Get it on</small>Google Play</span>
           </a>
-          <a class="store" id="app-store" target="_blank" rel="noopener" hidden>
+          <a class="store" id="app-store" target="_blank" rel="noopener" data-soon hidden>
+            <span class="badge">Soon</span>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.5-.7.8-1.3 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.4Z" />
             </svg>
