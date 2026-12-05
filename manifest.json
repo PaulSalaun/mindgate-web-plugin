@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MindGate",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Block websites and all their pages on a schedule.",
   "icons": {
     "48": "icons/icon-48.png",
