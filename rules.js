@@ -1,3 +1,4 @@
+globalThis.browser ??= globalThis.chrome;
 // A rule: { domain: "youtube.com", start: "21:00", end: "07:00", days: [0..6] } (0 = Sunday).
 // `days` are the days a block window starts; an overnight window spills into the next morning.
 
