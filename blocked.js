@@ -1,6 +1,7 @@
 const params = new URLSearchParams(location.search);
 const site = params.get("site");
 const until = params.get("until");
+const limitReached = params.get("reason") === "limit";
 
 if (site) {
   const title = document.getElementById("title");
@@ -30,7 +31,8 @@ if (until) {
   const line = document.getElementById("until");
   const time = document.createElement("strong");
   time.textContent = until;
-  line.append("Back at ", time);
+  if (limitReached) line.append("Daily limit reached · back tomorrow");
+  else line.append("Back at ", time);
   renderCountdown();
   setInterval(renderCountdown, 30000);
 }

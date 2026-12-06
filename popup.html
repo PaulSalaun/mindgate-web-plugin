@@ -45,6 +45,38 @@
         outline: 2px solid var(--primary-glow);
         outline-offset: 1px;
       }
+      .kind {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding: 3px;
+        border-radius: 8px;
+        background: var(--background);
+      }
+      .kind input {
+        position: absolute;
+        opacity: 0;
+      }
+      .kind span {
+        display: block;
+        padding: 5px;
+        border-radius: 6px;
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+      .kind input:checked + span {
+        background: var(--primary);
+        color: var(--text);
+      }
+      .kind input:focus-visible + span {
+        outline: 2px solid var(--primary-glow);
+      }
+      select {
+        padding: 6px 8px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        background: var(--background);
+      }
       .times {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -220,10 +252,27 @@
         </label>
         <ul id="suggestions" role="listbox" hidden></ul>
       </div>
-      <div class="times">
+      <fieldset class="kind" id="kind" aria-label="Rule type">
+        <label><input type="radio" name="kind" value="schedule" checked /><span>Schedule</span></label>
+        <label><input type="radio" name="kind" value="limit" /><span>Daily limit</span></label>
+      </fieldset>
+      <div class="times" id="times">
         <label>From <input type="time" id="start" value="21:00" required /></label>
         <label>Until <input type="time" id="end" value="07:00" required /></label>
       </div>
+      <label id="limit-field" hidden>
+        Max per day
+        <select id="max-minutes">
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+          <option value="45">45 min</option>
+          <option value="60">1 h</option>
+          <option value="90">1 h 30</option>
+          <option value="120" selected>2 h</option>
+          <option value="180">3 h</option>
+          <option value="240">4 h</option>
+        </select>
+      </label>
       <fieldset id="days">
         <legend>Days</legend>
       </fieldset>

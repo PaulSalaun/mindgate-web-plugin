@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
   "name": "MindGate",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Block websites and all their pages on a schedule.",
   "icons": {
     "48": "icons/icon-48.png",
     "96": "icons/icon-96.png"
   },
-  "permissions": ["storage", "tabs", "alarms", "webNavigation"],
+  "permissions": ["storage", "tabs", "alarms", "webNavigation", "notifications"],
   "background": {
     "scripts": ["rules.js", "background.js"],
     "service_worker": "service-worker.js"

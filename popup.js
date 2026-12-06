@@ -17,6 +17,20 @@ const errorText = document.getElementById("error");
 const list = document.getElementById("rules");
 const emptyText = document.getElementById("empty");
 const suggestionList = document.getElementById("suggestions");
+const kindField = document.getElementById("kind");
+const timesField = document.getElementById("times");
+const limitField = document.getElementById("limit-field");
+const maxMinutesInput = document.getElementById("max-minutes");
+
+function selectedKind() {
+  return kindField.querySelector("input:checked").value;
+}
+
+kindField.addEventListener("change", () => {
+  const limit = selectedKind() === "limit";
+  timesField.hidden = limit;
+  limitField.hidden = !limit;
+});
 
 let suggestions = [];
 let highlighted = -1;
@@ -117,6 +131,25 @@ async function loadRules() {
   return rules;
 }
 
+async function loadUsage() {
+  const { usage } = await browser.storage.local.get("usage");
+  return usage;
+}
+
+function formatMinutes(minutes) {
+  const hours = Math.floor(minutes / 60);
+  const rest = Math.floor(minutes % 60);
+  if (hours === 0) return `${rest} min`;
+  return rest === 0 ? `${hours} h` : `${hours} h ${String(rest).padStart(2, "0")}`;
+}
+
+function describeRule(rule, usage, now) {
+  const days = describeDays(rule.days);
+  if (rule.kind !== "limit") return `${rule.start} – ${rule.end} · ${days}`;
+  const used = formatMinutes(minutesUsed(usage, rule.domain, now));
+  return `${used} of ${formatMinutes(rule.minutes)} today · ${days}`;
+}
+
 function describeDays(days) {
   if (days.length === 7) return "Every day";
   return DAYS.filter((day) => days.includes(day.index))
@@ -144,7 +177,7 @@ function lockIcon() {
 function lockBadge(rule) {
   const badge = document.createElement("span");
   badge.className = "lock";
-  badge.append(lockIcon(), `Locked until ${rule.end}`);
+  badge.append(lockIcon(), rule.kind === "limit" ? "Locked today" : `Locked until ${rule.end}`);
   return badge;
 }
 
@@ -155,7 +188,7 @@ function removeButton(rule, index) {
   remove.addEventListener("click", async () => {
     const current = await loadRules();
     // The window may have started while the popup was open.
-    if (!isRuleLocked(current[index], new Date())) {
+    if (!isRuleLocked(current[index], new Date(), await loadUsage())) {
       current.splice(index, 1);
       await browser.storage.local.set({ rules: current });
     }
@@ -166,6 +199,7 @@ function removeButton(rule, index) {
 
 async function render() {
   const rules = await loadRules();
+  const usage = await loadUsage();
   const now = new Date();
   list.replaceChildren(
     ...rules.map((rule, index) => {
@@ -177,12 +211,12 @@ async function render() {
       domain.textContent = rule.domain;
       const when = document.createElement("div");
       when.className = "when";
-      when.textContent = `${rule.start} – ${rule.end} · ${describeDays(rule.days)}`;
+      when.textContent = describeRule(rule, usage, now);
       info.append(domain, when);
 
       const icon = iconElement(rule.domain);
       if (icon) item.append(icon);
-      item.append(info, isRuleLocked(rule, now) ? lockBadge(rule) : removeButton(rule, index));
+      item.append(info, isRuleLocked(rule, now, usage) ? lockBadge(rule) : removeButton(rule, index));
       return item;
     }),
   );
@@ -204,7 +238,12 @@ form.addEventListener("submit", async (event) => {
   showError("");
 
   const rules = await loadRules();
-  rules.push({ domain, start: startInput.value, end: endInput.value, days, createdAt: Date.now() });
+  const createdAt = Date.now();
+  rules.push(
+    selectedKind() === "limit"
+      ? { domain, kind: "limit", minutes: Number(maxMinutesInput.value), days, createdAt }
+      : { domain, start: startInput.value, end: endInput.value, days, createdAt },
+  );
   await browser.storage.local.set({ rules });
   domainInput.value = "";
   render();
